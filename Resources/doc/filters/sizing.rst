@@ -263,7 +263,7 @@ Example configuration:
                     # use and setup the "scale" filter
                     scale:
 
-                        # given 1920x1600px -> output 5760x3200px (relative up-scale)
+                        # given 1920x1600px -> output 3840x3200px (relative up-scale)
                         to: 2
 
             # name our third filter set "my_dim_down_scale_filter"
@@ -346,8 +346,8 @@ Down Scale Options
     which a down-scale is performed to meet the passed constraints.
 
 **by:** ``float``
-    Sets the "ratio multiple" which initiates a proportional scale operation computed
-    by multiplying all image sides by this value.
+    Reduces each dimension by the specified fraction. For example, ``by: 0.6``
+    reduces both width and height by 60%, multiplying each by 0.4.
 
 
 .. _filter-up-scale:
@@ -397,8 +397,8 @@ Up Scale Options
     which an up-scale is performed to meet the passed constraints.
 
 **by:** ``float``
-    Sets the "ratio multiple" which initiates a proportional scale operation computed
-    by multiplying all image sides by this value.
+    Increases each dimension by the specified fraction. For example, ``by: 0.7``
+    increases both width and height by 70%, multiplying each by 1.7.
 
 
 .. _`BoxInterface`: https://imagine.readthedocs.io/en/latest/usage/coordinates.html#boxinterface
