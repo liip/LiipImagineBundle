@@ -153,6 +153,13 @@ class Configuration implements ConfigurationInterface
                             ->end()
                         ->end()
                     ->end()
+                    ->validate()
+                        ->always(static function (array $settings): array {
+                            self::triggerDownscaleByDeprecation($settings['filters'] ?? [], 'liip_imagine.default_filter_set_settings');
+
+                            return $settings;
+                        })
+                    ->end()
                 ->end()
                 ->arrayNode('controller')
                     ->addDefaultsIfNotSet()
@@ -208,10 +215,19 @@ class Configuration implements ConfigurationInterface
                                     ->ignoreExtraKeys(false)
                                     ->prototype('variable')->end()
                                 ->end()
+                            ->end()
                         ->end()
                     ->end()
+                    ->validate()
+                        ->always(static function (array $filterSets): array {
+                            foreach ($filterSets as $name => $filterSet) {
+                                self::triggerDownscaleByDeprecation($filterSet['filters'] ?? [], \sprintf('liip_imagine.filter_sets.%s', $name));
+                            }
+
+                            return $filterSets;
+                        })
+                    ->end()
                 ->end()
-            ->end()
             ->arrayNode('twig')
                 ->addDefaultsIfNotSet()
                 ->children()
@@ -287,6 +303,34 @@ class Configuration implements ConfigurationInterface
     private function addLoadersSections(ArrayNodeDefinition $resolversPrototypeNode): void
     {
         $this->addConfigurationSections($this->loadersFactories, $resolversPrototypeNode, 'loader');
+    }
+
+    /**
+     * The "by" option of the downscale filter tells by which fraction to reduce the image size.
+     *
+     * The DownscaleFilterLoader does not change the image for values <= 0, fails for exactly 1,
+     * and uses only the fractional part of values > 1.
+     *
+     * @param array<string, array<string, mixed>> $filters
+     */
+    private static function triggerDownscaleByDeprecation(array $filters, string $path): void
+    {
+        if (!isset($filters['downscale']['by'])) {
+            return;
+        }
+
+        $by = $filters['downscale']['by'];
+        if (is_numeric($by) && $by >= 0 && $by < 1) {
+            return;
+        }
+
+        trigger_deprecation(
+            'liip/imagine-bundle',
+            '2.20',
+            'Setting the "%s.filters.downscale.by" config option to %s is deprecated, 3.0 will require a number >= 0 and < 1. The option is the fraction to reduce the image size by, e.g. 0.25 makes the image 25%% smaller. Currently, 0 and negative values do not change the image, exactly 1 makes the filter fail and for values greater than 1, only the fractional part is used.',
+            $path,
+            \is_scalar($by) ? var_export($by, true) : get_debug_type($by)
+        );
     }
 
     /**

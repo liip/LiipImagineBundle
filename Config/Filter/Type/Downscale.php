@@ -31,7 +31,7 @@ final class Downscale extends FilterAbstract
     private $by;
 
     /**
-     * @param float|null $by sets the "ratio multiple" which initiates a proportional scale operation computed by multiplying all image sides by this value
+     * @param float|null $by the fraction to reduce each image side by, e.g. 0.6 multiplies each side by 0.4. Must be >= 0 and < 1
      */
     public function __construct(?Size $max = null, ?float $by = null)
     {
