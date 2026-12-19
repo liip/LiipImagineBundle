@@ -16,17 +16,31 @@ use Liip\ImagineBundle\Imagine\Cache\Resolver\ResolverInterface;
 use Liip\ImagineBundle\Model\Binary;
 use Liip\ImagineBundle\Tests\AbstractTest;
 use PHPUnit\Framework\MockObject\MockObject;
+use Symfony\Bridge\PhpUnit\ExpectDeprecationTrait;
 
 /**
  * @covers \Liip\ImagineBundle\Imagine\Cache\Resolver\AmazonS3Resolver
+ *
+ * @group legacy
  */
 class AmazonS3ResolverTest extends AbstractTest
 {
+    use ExpectDeprecationTrait;
+
     public function testImplementsResolverInterface(): void
     {
         $rc = new \ReflectionClass(AmazonS3Resolver::class);
 
         $this->assertTrue($rc->implementsInterface(ResolverInterface::class));
+    }
+
+    public function testIsDeprecated(): void
+    {
+        $s3 = $this->createAmazonS3Mock();
+
+        $this->expectDeprecation('Since liip/imagine-bundle 2.20: The "Liip\ImagineBundle\Imagine\Cache\Resolver\AmazonS3Resolver" class is deprecated and will be removed in 3.0, the amazonwebservices/aws-sdk-for-php library it needs is abandoned. Use the "aws_s3" cache resolver with aws/aws-sdk-php instead.');
+
+        new AmazonS3Resolver($s3, 'images.example.com');
     }
 
     public function testNoDoubleSlashesInObjectUrlOnResolve(): void

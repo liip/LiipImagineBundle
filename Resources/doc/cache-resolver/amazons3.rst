@@ -7,17 +7,22 @@ Amazon S3 Resolver
 The ``AmazonS3Resolver`` resolver enables cache resolution using the
 ``\AmazonS3`` storage API.
 
-**Deprecated**, use the aws-s3 resolver instead. The legacy AmazonS3Resolver will be removed in version 3.
+.. warning::
+
+    This resolver is deprecated since version 2.20 and will be removed in 3.0.
+    The ``amazonwebservices/aws-sdk-for-php`` library it needs is abandoned. Use
+    the :ref:`AWS S3 resolver <cache-resolver-aws-s3>` with ``aws/aws-sdk-php``
+    instead.
 
 Dependencies
 ------------
 
-This cache resolver requires the `aws-sdk-php`_ library, which can be installed
+This cache resolver requires the `aws-sdk-for-php`_ library, which can be installed
 by executing the following command in your project directory:
 
 .. code-block:: bash
 
-    composer require aws/aws-sdk-php
+    composer require amazonwebservices/aws-sdk-for-php
 
 Configuration
 -------------
@@ -143,4 +148,4 @@ options.
                 - { name: "liip_imagine.cache.resolver", resolver: "amazon_s3" }
 
 
-.. _`aws-sdk-php`: https://github.com/amazonwebservices/aws-sdk-for-php
+.. _`aws-sdk-for-php`: https://github.com/amazonwebservices/aws-sdk-for-php

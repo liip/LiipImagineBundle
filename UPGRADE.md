@@ -13,6 +13,15 @@ given release.
   values do not change the image, `1` makes the filter fail and for values greater than 1 only the fractional part is
   used, so `by: 1.25` behaved like `by: 0.25`.
 
+- __[Deprecated]__ The `AmazonS3Resolver` is deprecated and will be removed in 3.0. The
+  `amazonwebservices/aws-sdk-for-php` library it needs is abandoned. Use the `aws_s3` cache resolver with
+  `aws/aws-sdk-php` instead.
+
+- __\[Composer\]__ Only versions of Twig and Symfony without known security advisories are allowed. Twig 1 and 2,
+  Symfony 7.3 and Symfony 8.0 are no longer supported, as they do not get security fixes anymore. Symfony 5.4, 6.4,
+  7.4 and 8.1 or newer are still supported, but need the latest patch release. Upgrading Symfony 7.3 to 7.4 or
+  8.0 to 8.1 is a minor upgrade.
+
 ## 2.19.0
 
 - __[Deprecated]__ A filter set name that contains a `-` and no `_` is renamed by the Symfony configuration, so
