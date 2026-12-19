@@ -6,6 +6,10 @@ for a given releases. Unreleased, upcoming changes will be updated here periodic
 
 # 2.x
 
+## 2.20.0 (unreleased)
+
+- Deprecated setting `downscale.by` to values outside range >= 0 and < 1, because it semantically makes no sense.
+
 ## [2.19.0](https://github.com/liip/LiipImagineBundle/tree/2.19.1)
 
 - Security: Fix the `filesystem` loader accepting images from a sibling directory whose name starts with the name of a data root (e.g. `public_old` next to `public`).

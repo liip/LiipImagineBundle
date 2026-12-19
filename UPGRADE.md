@@ -6,6 +6,13 @@ application code or are otherwise particularly noteworthy. Reference our full
 [changelog](https://github.com/liip/LiipImagineBundle/blob/2.x/CHANGELOG.md) for a complete list of all changes for a
 given release.
 
+## 2.20.0
+
+- __[Deprecated]__ The `by` option of the `downscale` filter is the fraction by which to reduce the image size. It has
+  to be >= 0 and lower than 1. Other values are deprecated and will be rejected in 3.0. `0` and negative
+  values do not change the image, `1` makes the filter fail and for values greater than 1 only the fractional part is
+  used, so `by: 1.25` behaved like `by: 0.25`.
+
 ## 2.19.0
 
 - __[Deprecated]__ A filter set name that contains a `-` and no `_` is renamed by the Symfony configuration, so

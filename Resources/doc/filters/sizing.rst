@@ -347,7 +347,9 @@ Down Scale Options
 
 **by:** ``float``
     Reduces each dimension by the specified fraction. For example, ``by: 0.6``
-    reduces both width and height by 60%, multiplying each by 0.4.
+    reduces both width and height by 60%, multiplying each by 0.4. The value
+    must be 0 or greater and lower than 1. Other values are deprecated and
+    will be rejected in 3.0.
 
 
 .. _filter-up-scale:
