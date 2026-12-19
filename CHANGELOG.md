@@ -9,6 +9,8 @@ for a given releases. Unreleased, upcoming changes will be updated here periodic
 ## 2.20.0 (unreleased)
 
 - Deprecated setting `downscale.by` to values outside range >= 0 and < 1, because it semantically makes no sense.
+- Deprecated the `AmazonS3Resolver`, because the `amazonwebservices/aws-sdk-for-php` library it needs is abandoned. Use the `aws_s3` resolver instead.
+- Security: Require versions without known security advisories: Twig 3.31.1, Symfony 5.4, 6.4, 7.4 or 8.1+ with the latest security fixes, and AWS SDK 3.383.1 for the tests. Dropped support for Twig 1 and 2, Symfony 7.3 and 8.0, which no longer get security fixes.
 
 ## [2.19.0](https://github.com/liip/LiipImagineBundle/tree/2.19.1)
 

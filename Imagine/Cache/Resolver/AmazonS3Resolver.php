@@ -15,6 +15,10 @@ use Liip\ImagineBundle\Binary\BinaryInterface;
 use Liip\ImagineBundle\Exception\Imagine\Cache\Resolver\NotStorableException;
 use Psr\Log\LoggerInterface;
 
+/**
+ * @deprecated since 2.20, to be removed in 3.0. The amazonwebservices/aws-sdk-for-php library this resolver needs is
+ *             abandoned. Use the AwsS3Resolver with aws/aws-sdk-php instead.
+ */
 class AmazonS3Resolver implements ResolverInterface
 {
     /**
@@ -52,6 +56,8 @@ class AmazonS3Resolver implements ResolverInterface
      */
     public function __construct(\AmazonS3 $storage, $bucket, $acl = \AmazonS3::ACL_PUBLIC, array $objUrlOptions = [])
     {
+        trigger_deprecation('liip/imagine-bundle', '2.20', 'The "%s" class is deprecated and will be removed in 3.0, the amazonwebservices/aws-sdk-for-php library it needs is abandoned. Use the "aws_s3" cache resolver with aws/aws-sdk-php instead.', self::class);
+
         $this->storage = $storage;
         $this->bucket = $bucket;
         $this->acl = $acl;
