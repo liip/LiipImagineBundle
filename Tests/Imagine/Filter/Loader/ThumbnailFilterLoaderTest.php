@@ -11,6 +11,7 @@
 
 namespace Liip\ImagineBundle\Tests\Filter;
 
+use Imagine\Gd\Imagine;
 use Imagine\Image\Box;
 use Liip\ImagineBundle\Imagine\Filter\Loader\ThumbnailFilterLoader;
 use Liip\ImagineBundle\Tests\AbstractTest;
@@ -58,6 +59,32 @@ class ThumbnailFilterLoaderTest extends AbstractTest
         $options['allow_upscale'] = true;
 
         $loader->load($image, $options);
+    }
+
+    /**
+     * @covers \Liip\ImagineBundle\Imagine\Filter\Loader\ThumbnailFilterLoader::load
+     *
+     * @dataProvider upscaleProvider
+     */
+    public function testLoadUpscalesSmallImageOnlyWhenAllowed(array $options, int $expectedWidth, int $expectedHeight): void
+    {
+        $image = (new Imagine())->create(new Box(100, 50));
+
+        $result = (new ThumbnailFilterLoader())->load($image, $options);
+
+        $this->assertSame($expectedWidth, $result->getSize()->getWidth());
+        $this->assertSame($expectedHeight, $result->getSize()->getHeight());
+    }
+
+    public function upscaleProvider(): array
+    {
+        return [
+            'outbound without allow_upscale keeps the small image' => [['size' => [200, 200]], 100, 50],
+            'outbound with allow_upscale' => [['size' => [200, 200], 'allow_upscale' => true], 200, 200],
+            'inset without allow_upscale keeps the small image' => [['size' => [200, 200], 'mode' => 'inset'], 100, 50],
+            'inset with allow_upscale' => [['size' => [200, 200], 'mode' => 'inset', 'allow_upscale' => true], 200, 100],
+            'width only with allow_upscale' => [['size' => [200, null], 'allow_upscale' => true], 200, 100],
+        ];
     }
 
     public function heightWidthProvider(): array
