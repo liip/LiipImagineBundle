@@ -24,6 +24,10 @@ class ThumbnailFilterLoader implements LoaderInterface
             $mode = ImageInterface::THUMBNAIL_INSET;
         }
 
+        if (!empty($options['allow_upscale'])) {
+            $mode |= ImageInterface::THUMBNAIL_FLAG_UPSCALE;
+        }
+
         if (!empty($options['filter'])) {
             $filter = \constant('Imagine\Image\ImageInterface::FILTER_'.mb_strtoupper($options['filter']));
         }
