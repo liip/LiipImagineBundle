@@ -4,7 +4,7 @@
 FlySystem Loader
 ================
 
-The ``FlysystemLoader`` lets you load images using the `Flysystem`_ filesystem abstraction
+The ``flysystem`` loader lets you load images using the `Flysystem`_ filesystem abstraction
 layer.
 
 Dependencies

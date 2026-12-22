@@ -4,7 +4,7 @@
 Flysystem Resolver
 ==================
 
-The ``FlysystemResolver`` resolver enables cache resolution using the `Flysystem`_
+The ``flysystem`` resolver enables cache resolution using the `Flysystem`_
 filesystem abstraction layer.
 
 Dependencies
@@ -63,8 +63,7 @@ There are several configuration options available:
   prefix inside the given Flysystem.
   Default value: ``media/cache``
 * ``visibility``: one of the two predefined flysystem visibility constants
-  (``Visibility::PUBLIC`` / ``Visibility::PRIVATE`` or if you use flysystem 1.*
-  ``AdapterInterface::VISIBILITY_PUBLIC`` [``public``] / ``AdapterInterface::VISIBILITY_PRIVATE`` [``private``])
+  (``Visibility::PUBLIC`` [``public``] / ``Visibility::PRIVATE`` [``private``]).
   The visibility is applied, when the objects are stored on a flysystem filesystem.
   You will most probably want to leave the default or explicitly set ``public``.
   Default value: ``public``
@@ -72,7 +71,7 @@ There are several configuration options available:
 Usage
 -----
 
-After configuring ``FlysystemResolver``, you can set it as the default cache resolver
+After configuring the ``flysystem`` resolver, you can set it as the default cache resolver
 for ``LiipImagineBundle`` using the following configuration.
 
 .. code-block:: yaml

@@ -11,7 +11,6 @@
 
 namespace Liip\ImagineBundle\Tests\DependencyInjection\Factory\Loader;
 
-use League\Flysystem\FilesystemInterface;
 use League\Flysystem\FilesystemOperator;
 use Liip\ImagineBundle\DependencyInjection\Factory\Loader\FlysystemLoaderFactory;
 use Liip\ImagineBundle\DependencyInjection\Factory\Loader\LoaderFactoryInterface;
@@ -30,9 +29,7 @@ class FlysystemLoaderFactoryTest extends AbstractTest
     {
         parent::setUp();
 
-        if (!interface_exists(FilesystemInterface::class)
-            && !interface_exists(FilesystemOperator::class)
-        ) {
+        if (!interface_exists(FilesystemOperator::class)) {
             $this->markTestSkipped('Requires the league/flysystem package.');
         }
     }
@@ -72,12 +69,7 @@ class FlysystemLoaderFactoryTest extends AbstractTest
 
         $loaderDefinition = $container->getDefinition('liip_imagine.binary.loader.the_loader_name');
         $this->assertInstanceOf(ChildDefinition::class, $loaderDefinition);
-        if (interface_exists(FilesystemOperator::class)) {
-            $loaderName = 'liip_imagine.binary.loader.prototype.flysystem2';
-        } else {
-            $loaderName = 'liip_imagine.binary.loader.prototype.flysystem';
-        }
-        $this->assertSame($loaderName, $loaderDefinition->getParent());
+        $this->assertSame('liip_imagine.binary.loader.prototype.flysystem2', $loaderDefinition->getParent());
 
         $reference = $loaderDefinition->getArgument(1);
         $this->assertSame('flyfilesystemservice', (string) $reference);

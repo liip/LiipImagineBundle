@@ -16,7 +16,6 @@ use Imagine\Image\ImagineInterface;
 use Imagine\Image\Metadata\ExifMetadataReader;
 use Liip\ImagineBundle\Binary\Loader\ChainLoader;
 use Liip\ImagineBundle\Binary\Loader\FileSystemLoader;
-use Liip\ImagineBundle\Binary\Loader\FlysystemLoader;
 use Liip\ImagineBundle\Binary\Loader\FlysystemV2Loader;
 use Liip\ImagineBundle\Binary\Loader\StreamLoader;
 use Liip\ImagineBundle\Binary\Locator\AssetMapperLocator;
@@ -51,7 +50,6 @@ use Liip\ImagineBundle\Form\Type\ImageType;
 use Liip\ImagineBundle\Imagine\Cache\CacheManager;
 use Liip\ImagineBundle\Imagine\Cache\Resolver\AwsS3Resolver;
 use Liip\ImagineBundle\Imagine\Cache\Resolver\CacheResolver;
-use Liip\ImagineBundle\Imagine\Cache\Resolver\FlysystemResolver;
 use Liip\ImagineBundle\Imagine\Cache\Resolver\FlysystemV2Resolver;
 use Liip\ImagineBundle\Imagine\Cache\Resolver\FormatExtensionResolver;
 use Liip\ImagineBundle\Imagine\Cache\Resolver\NoCacheWebPathResolver;
@@ -404,18 +402,11 @@ return static function (ContainerConfigurator $container) {
             '', // will be injected by StreamLoaderFactory
         ]);
 
-    $services->set('liip_imagine.binary.loader.prototype.flysystem', FlysystemLoader::class)
-        ->abstract()
-        ->args([
-            service('liip_imagine.extension_guesser'),
-            '', // will be injected by FlysystemLoaderFactory
-        ]);
-
     $services->set('liip_imagine.binary.loader.prototype.flysystem2', FlysystemV2Loader::class)
         ->abstract()
         ->args([
             service('liip_imagine.extension_guesser'),
-            '', // will be injected by FlysystemV2LoaderFactory
+            '', // will be injected by FlysystemLoaderFactory
         ]);
 
     $services->set('liip_imagine.binary.loader.prototype.chain', ChainLoader::class)
@@ -479,26 +470,15 @@ return static function (ContainerConfigurator $container) {
             '',
         ]);
 
-    $services->set('liip_imagine.cache.resolver.prototype.flysystem', FlysystemResolver::class)
-        ->public()
-        ->abstract()
-        ->args([
-            '', // will be injected by a ResolverFactory
-            service('router.request_context'),
-            '', // will be injected by a ResolverFactory
-            '', // will be injected by a ResolverFactory
-            '', // will be injected by a ResolverFactory
-        ]);
-
     $services->set('liip_imagine.cache.resolver.prototype.flysystem2', FlysystemV2Resolver::class)
         ->public()
         ->abstract()
         ->args([
-            '',
+            '', // will be injected by a ResolverFactory
             service('router.request_context'),
-            '',
-            '',
-            '',
+            '', // will be injected by a ResolverFactory
+            '', // will be injected by a ResolverFactory
+            '', // will be injected by a ResolverFactory
         ]);
 
     $services->set('liip_imagine.cache.resolver.prototype.format_extension', FormatExtensionResolver::class)
