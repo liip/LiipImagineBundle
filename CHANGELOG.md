@@ -6,24 +6,24 @@ for a given releases. Unreleased, upcoming changes will be updated here periodic
 
 # 2.x
 
-## 2.20.0 (unreleased)
+## [2.20.0](https://github.com/liip/LiipImagineBundle/tree/2.20.0)
 
-- Fixed the `allow_upscale` option of the `thumbnail` filter. Small images were not enlarged, because the upscale flag was not passed to Imagine. Now we pass it.
-- Fixed the `thumbnail` filter with `mode: inset` and only one side configured in `size`: the thumbnail could be a few pixels smaller than the configured side.
-- Fixed the `thumbnail` filter failing for very wide or tall images with only one side configured in `size`, when the other side would be smaller than one pixel.
-- Deprecated setting `downscale.by` to values outside range >= 0 and < 1, because it semantically makes no sense.
-- Deprecated the `AmazonS3Resolver`, because the `amazonwebservices/aws-sdk-for-php` library it needs is abandoned. Use the `aws_s3` resolver instead.
-- Security: Require versions without known security advisories: Twig 3.31.1, Symfony 5.4, 6.4, 7.4 or 8.1+ with the latest security fixes, and AWS SDK 3.383.1 for the tests. Dropped support for Twig 1 and 2, Symfony 7.3 and 8.0, which no longer get security fixes.
-- Security: Dropped support for `league/flysystem` 1 and 2. Marked conflict with versions older than 3.
+- Fixed the `allow_upscale` option of the `thumbnail` filter. Small images were not enlarged, because the upscale flag was not passed to Imagine. Now we pass it. ([shaurya703](https://github.com/liip/LiipImagineBundle/pull/1686))
+- Fixed the `thumbnail` filter with `mode: inset` and only one side configured in `size`: the thumbnail could be a few pixels smaller than the configured side. (dbu)
+- Fixed the `thumbnail` filter failing for very wide or tall images with only one side configured in `size`, when the other side would be smaller than one pixel. (dbu)
+- Deprecated setting `downscale.by` to values outside range >= 0 and < 1, because it semantically makes no sense. ([dbu](https://github.com/liip/LiipImagineBundle/pull/1684))
+- Deprecated the `AmazonS3Resolver`, because the `amazonwebservices/aws-sdk-for-php` library it needs is abandoned. Use the `aws_s3` resolver instead. ([dbu](https://github.com/liip/LiipImagineBundle/pull/1685))
+- Security: Require versions without known security advisories: Twig 3.31.1, Symfony 5.4, 6.4, 7.4 or 8.1+ with the latest security fixes, and AWS SDK 3.383.1 for the tests. Dropped support for Twig 1 and 2, Symfony 7.3 and 8.0, which no longer get security fixes. ([dbu](https://github.com/liip/LiipImagineBundle/pull/1685))
+- Security: Dropped support for `league/flysystem` 1 and 2. Marked conflict with versions older than 3. ([dbu](https://github.com/liip/LiipImagineBundle/pull/1687))
 
-## [2.19.0](https://github.com/liip/LiipImagineBundle/tree/2.19.1)
+## [2.19.0](https://github.com/liip/LiipImagineBundle/tree/2.19.0)
 
-- Security: Fix the `filesystem` loader accepting images from a sibling directory whose name starts with the name of a data root (e.g. `public_old` next to `public`).
-- Security: Reject paths with `..` segments in `CacheManager::isStored()`, `store()` and `remove()`, not only in `resolve()`. Previously, the filtered image was written to the cache before `resolve()` rejected the path, which allowed writing outside of the filter cache directory.
-- Security: Fix the `filesystem_insecure` locator not detecting `../` on Windows, where it only checked for `..\`.
-- Security: Reject `..` segments in the `image` option of the `watermark` and `paste` filters. An image outside of the project directory can no longer be loaded, e.g. with a signed runtime filter configuration.
-- Security: Reject `..` segments in the `stream` loader, and paths that would change the host of the wrapper, e.g. `@attacker.example/image.jpg` with the wrapper `https://images.example.com` without a trailing slash.
-- Security: Compare the signature of runtime filter URLs in constant time with `hash_equals()`.
+- Security: Fix the `filesystem` loader accepting images from a sibling directory whose name starts with the name of a data root (e.g. `public_old` next to `public`). ([dbu](https://github.com/liip/LiipImagineBundle/pull/1680))
+- Security: Reject paths with `..` segments in `CacheManager::isStored()`, `store()` and `remove()`, not only in `resolve()`. Previously, the filtered image was written to the cache before `resolve()` rejected the path, which allowed writing outside of the filter cache directory. ([dbu](https://github.com/liip/LiipImagineBundle/pull/1680))
+- Security: Fix the `filesystem_insecure` locator not detecting `../` on Windows, where it only checked for `..\`. ([dbu](https://github.com/liip/LiipImagineBundle/pull/1680))
+- Security: Reject `..` segments in the `image` option of the `watermark` and `paste` filters. An image outside of the project directory can no longer be loaded, e.g. with a signed runtime filter configuration. ([dbu](https://github.com/liip/LiipImagineBundle/pull/1680))
+- Security: Reject `..` segments in the `stream` loader, and paths that would change the host of the wrapper, e.g. `@attacker.example/image.jpg` with the wrapper `https://images.example.com` without a trailing slash. ([dbu](https://github.com/liip/LiipImagineBundle/pull/1680))
+- Security: Compare the signature of runtime filter URLs in constant time with `hash_equals()`. ([dbu](https://github.com/liip/LiipImagineBundle/pull/1680))
 - Add a `format_extension` resolver configuration, so the `FormatExtensionResolver` can decorate a configured resolver without declaring a service ([Amoifr](https://github.com/liip/LiipImagineBundle/pull/1675))
 - Add the `normalize_filter_set_names` option to allow `-` in filter set names, and deprecate the normalization of `-` to `_` ([Amoifr](https://github.com/liip/LiipImagineBundle/pull/1676))
 
