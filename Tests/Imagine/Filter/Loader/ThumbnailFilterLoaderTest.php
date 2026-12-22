@@ -13,6 +13,7 @@ namespace Liip\ImagineBundle\Tests\Filter;
 
 use Imagine\Gd\Imagine;
 use Imagine\Image\Box;
+use Imagine\Image\ImageInterface;
 use Liip\ImagineBundle\Imagine\Filter\Loader\ThumbnailFilterLoader;
 use Liip\ImagineBundle\Tests\AbstractTest;
 
@@ -111,6 +112,31 @@ class ThumbnailFilterLoaderTest extends AbstractTest
             'downscale to width' => [new Box(300, 20), ['size' => [100, null]], 100, 7],
             'downscale to height' => [new Box(20, 300), ['size' => [null, 100]], 7, 100],
             'downscale to less than one pixel height' => [new Box(4000, 4), ['size' => [400, null]], 400, 1],
+        ];
+    }
+
+    /**
+     * @covers \Liip\ImagineBundle\Imagine\Filter\Loader\ThumbnailFilterLoader::load
+     *
+     * @dataProvider outboundBelowOnePixelProvider
+     */
+    public function testLoadOutboundDoesNotCropWhenCalculatedSideIsBelowOnePixel(Box $original, array $size, Box $expected): void
+    {
+        $image = $this->getImageInterfaceMock();
+        $image->method('getSize')->willReturn($original);
+        $image->expects($this->once())
+            ->method('thumbnail')
+            ->with($expected, ImageInterface::THUMBNAIL_INSET)
+            ->willReturn($image);
+
+        (new ThumbnailFilterLoader())->load($image, ['size' => $size, 'mode' => 'outbound']);
+    }
+
+    public function outboundBelowOnePixelProvider(): array
+    {
+        return [
+            'height below one pixel' => [new Box(4000, 4), [400, null], new Box(400, 1)],
+            'width below one pixel' => [new Box(4, 4000), [null, 400], new Box(1, 400)],
         ];
     }
 

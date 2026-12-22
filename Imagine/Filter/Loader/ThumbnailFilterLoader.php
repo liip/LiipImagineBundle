@@ -43,14 +43,22 @@ class ThumbnailFilterLoader implements LoaderInterface
         $origHeight = $size->getHeight();
 
         if (null === $width || null === $height) {
+            $calculated = null === $height
+                ? ($width / $origWidth) * $origHeight
+                : ($height / $origHeight) * $origWidth;
+
+            if ($calculated < 1) {
+                // The calculated side has to be enlarged to one pixel. Outbound would scale to that side and crop the
+                // configured side, although the whole image should be visible when only one side is configured.
+                $mode = ImageInterface::THUMBNAIL_INSET;
+            }
+
             // Inset scales to the side with the smaller ratio. Round the calculated side up, so that this is always the
             // configured side. Otherwise, the thumbnail would be smaller than configured.
-            $round = $mode & ImageInterface::THUMBNAIL_INSET ? 'ceil' : 'floor';
-            if (null === $height) {
-                $height = (int) $round(($width / $origWidth) * $origHeight);
-            } elseif (null === $width) {
-                $width = (int) $round(($height / $origHeight) * $origWidth);
-            }
+            $calculated = (int) ($mode & ImageInterface::THUMBNAIL_INSET ? ceil($calculated) : $calculated);
+
+            $width ??= $calculated;
+            $height ??= $calculated;
         }
 
         if (($origWidth > $width || $origHeight > $height)
