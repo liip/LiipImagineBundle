@@ -33,7 +33,7 @@ class FlysystemV2LoaderTest extends AbstractTest
         parent::setUp();
 
         if (!interface_exists(FilesystemOperator::class)) {
-            $this->markTestSkipped('Requires the league/flysystem:^2.0 package.');
+            $this->markTestSkipped('Requires the league/flysystem package.');
         }
 
         $this->flyFilesystem = new Filesystem(new LocalFilesystemAdapter($this->fixturesPath));

@@ -22,6 +22,16 @@ given release.
   7.4 and 8.1 or newer are still supported, but need the latest patch release. Upgrading Symfony 7.3 to 7.4 or
   8.0 to 8.1 is a minor upgrade.
 
+- __\[Composer\]__ If you use [league/flysystem](https://github.com/thephpleague/flysystem), you need to upgrade to
+  version 3, this version drops support for Flysystem 1 and 2. The configuration of the `flysystem` data loader and
+  cache resolver does not change.
+
+- __[Removed]__ The classes `Liip\ImagineBundle\Binary\Loader\FlysystemLoader` and
+  `Liip\ImagineBundle\Imagine\Cache\Resolver\FlysystemResolver` have been removed together with their abstract services
+  `liip_imagine.binary.loader.prototype.flysystem` and `liip_imagine.cache.resolver.prototype.flysystem`. They only
+  worked with Flysystem 1. If you use them directly, switch to `FlysystemV2Loader` and `FlysystemV2Resolver`, or to
+  the matching `flysystem2` services. Despite their name, they are the ones for Flysystem 3.
+
 ## 2.19.0
 
 - __[Deprecated]__ A filter set name that contains a `-` and no `_` is renamed by the Symfony configuration, so
