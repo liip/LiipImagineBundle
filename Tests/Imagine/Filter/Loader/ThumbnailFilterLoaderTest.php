@@ -87,6 +87,33 @@ class ThumbnailFilterLoaderTest extends AbstractTest
         ];
     }
 
+    /**
+     * @covers \Liip\ImagineBundle\Imagine\Filter\Loader\ThumbnailFilterLoader::load
+     *
+     * @dataProvider insetSingleSideProvider
+     */
+    public function testLoadInsetWithSingleSideMatchesConfiguredSide(Box $original, array $options, int $expectedWidth, int $expectedHeight): void
+    {
+        $image = (new Imagine())->create($original);
+
+        $result = (new ThumbnailFilterLoader())->load($image, $options + ['mode' => 'inset']);
+
+        $this->assertSame($expectedWidth, $result->getSize()->getWidth());
+        $this->assertSame($expectedHeight, $result->getSize()->getHeight());
+    }
+
+    public function insetSingleSideProvider(): array
+    {
+        return [
+            'upscale to width' => [new Box(300, 20), ['size' => [1000, null], 'allow_upscale' => true], 1000, 67],
+            'upscale to width, height rounded down' => [new Box(300, 10), ['size' => [1000, null], 'allow_upscale' => true], 1000, 33],
+            'upscale to height' => [new Box(20, 300), ['size' => [null, 1000], 'allow_upscale' => true], 67, 1000],
+            'downscale to width' => [new Box(300, 20), ['size' => [100, null]], 100, 7],
+            'downscale to height' => [new Box(20, 300), ['size' => [null, 100]], 7, 100],
+            'downscale to less than one pixel height' => [new Box(4000, 4), ['size' => [400, null]], 400, 1],
+        ];
+    }
+
     public function heightWidthProvider(): array
     {
         return [

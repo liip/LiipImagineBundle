@@ -43,10 +43,13 @@ class ThumbnailFilterLoader implements LoaderInterface
         $origHeight = $size->getHeight();
 
         if (null === $width || null === $height) {
+            // Inset scales to the side with the smaller ratio. Round the calculated side up, so that this is always the
+            // configured side. Otherwise, the thumbnail would be smaller than configured.
+            $round = $mode & ImageInterface::THUMBNAIL_INSET ? 'ceil' : 'floor';
             if (null === $height) {
-                $height = (int) (($width / $origWidth) * $origHeight);
+                $height = (int) $round(($width / $origWidth) * $origHeight);
             } elseif (null === $width) {
-                $width = (int) (($height / $origHeight) * $origWidth);
+                $width = (int) $round(($height / $origHeight) * $origWidth);
             }
         }
 
