@@ -293,10 +293,6 @@ abstract class AbstractTest extends TestCase
         $r = new \ReflectionObject($object);
 
         $m = $r->getMethod($name);
-        // remove when we drop support for PHP older than 8.1
-        if (PHP_VERSION_ID < 80100) {
-            $m->setAccessible(true);
-        }
 
         return $m;
     }
